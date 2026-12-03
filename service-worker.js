@@ -1,4 +1,4 @@
-const CACHE_NAME = "afinador-pontograve-v5";   // versão do app (Ajustes mostra "1.0"); lançamento oficial em 03/11/2026, suba 1 a cada atualização
+const CACHE_NAME = "afinador-pontograve-v6";   // versão do app (Ajustes mostra "1.0"); lançamento oficial em 03/11/2026, suba 1 a cada atualização
 const ASSETS = [
   "./",
   "./index.html",
@@ -17,6 +17,7 @@ const ASSETS = [
   "./js/metronome-engine.js",
   "./js/pitch-detector.js",
   "./js/ui.js",
+  "./js/afinacoes.js",
   "./js/app.js",
   "./js/medicao.js",
   "./js/escalas.js",

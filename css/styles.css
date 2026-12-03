@@ -417,3 +417,13 @@ html, body { overflow-x: hidden; }
 @media (max-width:460px){.mat-rot{display:none}.materiais{gap:5px;flex-wrap:nowrap}.materiais a{padding:6px 8px;gap:4px;font-size:.74rem;white-space:nowrap}.materiais a svg{width:15px;height:15px}}
 .livro-ponte{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--accent,#E2B45E);border-radius:12px;font-size:.95rem}
 .livro-ponte a{color:var(--accent,#E2B45E);font-weight:700}
+
+/* v6: escolha de afinação e cordas */
+.afinacao-row{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.85rem;opacity:.85;margin-bottom:8px}
+.afinacao-row select{font:inherit;padding:4px 8px;border-radius:8px;background:transparent;color:inherit;border:1px solid currentColor}
+.afinacao-row select option{color:#111}
+.cordas{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cordas .corda{min-width:44px;padding:6px 10px;border-radius:20px;border:1px solid rgba(128,128,128,.5);font-weight:600;font-size:.9rem;text-align:center;opacity:.6;transition:all .2s}
+.cordas .corda.ativa{opacity:1;border-color:#E2B45E;color:#E2B45E}
+.cordas .corda.pronta{opacity:1;background:#3E8E5A;border-color:#3E8E5A;color:#fff}
+.cordas .corda.pronta::after{content:" ✓"}

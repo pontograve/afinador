@@ -120,9 +120,11 @@
         if (result) {
           UI.setTunerStatus("Escutando…");
           UI.updateTuner(result);
+          const c = Afinacoes.update(result);
+          if (c) UI.setTunerStatus(Math.abs(c.cents) <= 5 ? `Corda ${c.corda}: afinada ✓` : `Corda ${c.corda}: ${c.cents < 0 ? "aperte (está baixa)" : "solte (está alta)"}`);
         } else {
           UI.setTunerStatus("Toque uma nota…");
-          UI.updateTuner(null);
+          UI.updateTuner(null); Afinacoes.update(null);
         }
       });
       state.micActive = true;
