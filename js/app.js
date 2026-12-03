@@ -280,6 +280,9 @@
     initInstall();
 
     if ("serviceWorker" in navigator) {
+      // versão nova assumiu o controle: recarrega uma vez para mostrar a atualização na hora
+      const tinhaSW = !!navigator.serviceWorker.controller; let recarregou = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinhaSW && !recarregou) { recarregou = true; location.reload(); } });
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("service-worker.js").catch(() => {});
       });
