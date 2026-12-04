@@ -30,6 +30,7 @@
     if (el.id === 'btn-mic') evento('microfone_ativado');
     else if (el.id === 'btn-play') { var r = document.querySelector('.rhythm-chip.active'); evento('ritmo_tocado', { ritmo: r ? r.getAttribute('data-id') : '' }); }
     else if (el.id === 'btn-install' || el.id === 'btn-banner-install' || el.id === 'btn-install-now') evento('instalar_clique');
+    else if (el.classList.contains('aulas-card')) evento('aulas_clique');   // 04/12
     else if (el.classList.contains('livro-card')) evento('livro_clique');
     else if (el.tagName === 'A' && /\.html/.test(el.getAttribute('href') || '')) evento('abrir_material', { material: (el.getAttribute('href') || '').replace('.html', '') });
   }, true);

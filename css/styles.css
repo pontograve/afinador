@@ -427,3 +427,7 @@ html, body { overflow-x: hidden; }
 .cordas .corda.ativa{opacity:1;border-color:#E2B45E;color:#E2B45E}
 .cordas .corda.pronta{opacity:1;background:#3E8E5A;border-color:#3E8E5A;color:#fff}
 .cordas .corda.pronta::after{content:" ✓"}
+
+/* 04/12: título do metrônomo e card das aulas */
+.card-titulo{margin:0 0 12px;font-size:1rem;font-weight:700;text-align:center;color:var(--accent,#E2B45E)}.card-titulo small{display:block;font-size:.75rem;font-weight:500;color:var(--text-dim,#8C8378);margin-top:2px}
+.aulas-card{margin-bottom:12px}
