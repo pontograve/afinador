@@ -414,7 +414,7 @@ html, body { overflow-x: hidden; }
 .materiais a{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--border,#2E2822);border-radius:20px;color:var(--text,#F2ECE2);text-decoration:none;font-size:.82rem;font-weight:600}
 .materiais a svg{width:17px;height:17px;color:var(--accent,#E2B45E)}
 .materiais a:hover{border-color:var(--accent,#E2B45E)}
-@media (max-width:460px){.mat-rot{display:none}.materiais{gap:5px;flex-wrap:nowrap}.materiais a{padding:6px 8px;gap:4px;font-size:.74rem;white-space:nowrap}.materiais a svg{width:15px;height:15px}}
+@media (max-width:460px){.mat-rot{display:none}.materiais{display:grid;grid-template-columns:1fr 1fr;gap:6px}.materiais a{justify-content:center;padding:9px 8px;gap:6px;font-size:.8rem;white-space:nowrap;border-radius:12px}.materiais a svg{width:16px;height:16px}}   /* 04/12: 2 × 2 no celular (em linha ficavam escondidos) */
 .livro-ponte{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--accent,#E2B45E);border-radius:12px;font-size:.95rem}
 .livro-ponte a{color:var(--accent,#E2B45E);font-weight:700}
 
