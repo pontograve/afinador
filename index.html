@@ -36,15 +36,15 @@
         <svg class="cents-meter" viewBox="0 0 300 170" id="cents-meter">
           <path d="M20,150 A130,130 0 0,1 280,150" class="meter-arc" />
           <g id="meter-ticks"></g>
-          <line id="meter-needle" x1="150" y1="150" x2="150" y2="30" class="meter-needle" />
+          <line id="meter-needle" x1="150" y1="150" x2="150" y2="30" class="meter-needle idle" />
           <circle cx="150" cy="150" r="8" class="meter-pivot" />
         </svg>
 
         <div class="note-readout">
-          <span class="note-name" id="note-name">—</span>
+          <span class="note-name idle" id="note-name">—</span>
           <span class="note-octave" id="note-octave"></span>
         </div>
-        <div class="freq-readout" id="freq-readout">0.0 Hz</div>
+        <div class="freq-readout" id="freq-readout">Toque uma corda</div>
         <div class="cordas" id="cordas" aria-label="Cordas: acendem quando afinadas"></div>
       </div>
 

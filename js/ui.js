@@ -39,34 +39,47 @@ const UI = (() => {
         return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${cls}" />`;
       })
       .join("");
-    el.meterTicks.innerHTML = html;
+    // 09/12: faixa verde (afinado = ±5 cents) e ♭/♯ nas pontas, para o iniciante saber o alvo e o lado
+    const pt = (c, r) => { const a = (c / MAX_CENTS) * MAX_ANGLE * Math.PI / 180; return [(CENTER.x + r * Math.sin(a)).toFixed(1), (CENTER.y - r * Math.cos(a)).toFixed(1)]; };
+    const [zx1, zy1] = pt(-5, 130), [zx2, zy2] = pt(5, 130);
+    const zona = `<path id="meter-zone" class="meter-zone" d="M${zx1},${zy1} A130,130 0 0,1 ${zx2},${zy2}" />`;
+    const lados = `<text x="16" y="168" class="meter-lado" id="lado-b">♭</text><text x="284" y="168" text-anchor="end" class="meter-lado" id="lado-s">♯</text>`;
+    el.meterTicks.innerHTML = zona + html + lados;
   }
 
   function updateTuner(result) {
     if (!result) {
       el.noteName.textContent = "—";
-      el.noteName.className = "note-name";
+      el.noteName.className = "note-name idle";
       el.noteOctave.textContent = "";
-      el.freqReadout.textContent = "0.0 Hz";
-      setNeedle(0, false);
+      el.freqReadout.textContent = "Toque uma corda";
+      el.freqReadout.className = "freq-readout";
+      setNeedle(0, false, false, true);
       return;
     }
     const { note, octave, cents, frequency } = result;
     el.noteName.textContent = note;
     el.noteOctave.textContent = octave;
-    el.freqReadout.textContent = `${frequency.toFixed(1)} Hz`;
+    // 09/12: em vez de Hz, quanto falta (cents) e o que fazer
+    const cr = Math.round(cents);
+    el.freqReadout.textContent = Math.abs(cents) <= 5 ? "Afinado ✓" : `${cr > 0 ? "+" : ""}${cr} · ${cents < 0 ? "aperte um pouco" : "solte um pouco"}`;
+    el.freqReadout.title = `${frequency.toFixed(1)} Hz`;
 
     const clamped = Math.max(-MAX_CENTS, Math.min(MAX_CENTS, cents));
     const inTune = Math.abs(cents) <= 5;
     const close = Math.abs(cents) <= 15;
     el.noteName.className = "note-name" + (inTune ? " in-tune" : close ? " close" : "");
-    setNeedle(clamped, inTune, close);
+    el.freqReadout.className = "freq-readout" + (inTune ? " in-tune" : " fora");
+    setNeedle(clamped, inTune, close, false, cents);
   }
 
-  function setNeedle(cents, inTune, close) {
+  function setNeedle(cents, inTune, close, idle, bruto) {
     const angle = (cents / MAX_CENTS) * MAX_ANGLE;
     el.needle.style.transform = `rotate(${angle}deg)`;
-    el.needle.setAttribute("class", "meter-needle" + (inTune ? " in-tune" : close ? " close" : ""));
+    el.needle.setAttribute("class", "meter-needle" + (idle ? " idle" : inTune ? " in-tune" : " close"));
+    const z = document.getElementById("meter-zone"); if (z) z.setAttribute("class", "meter-zone" + (inTune ? " on" : ""));
+    const lb = document.getElementById("lado-b"), ls = document.getElementById("lado-s");
+    if (lb && ls) { lb.setAttribute("class", "meter-lado" + (!idle && !inTune && bruto < 0 ? " on" : "")); ls.setAttribute("class", "meter-lado" + (!idle && !inTune && bruto > 0 ? " on" : "")); }
   }
 
   function setTunerStatus(text) {

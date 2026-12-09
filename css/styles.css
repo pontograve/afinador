@@ -431,3 +431,17 @@ html, body { overflow-x: hidden; }
 /* 04/12: título do metrônomo e card das aulas */
 .card-titulo{margin:0 0 12px;font-size:1rem;font-weight:700;text-align:center;color:var(--accent,#E2B45E)}.card-titulo small{display:block;font-size:.75rem;font-weight:500;color:var(--text-dim,#8C8378);margin-top:2px}
 .aulas-card{margin-bottom:12px}
+
+/* 09/12: mostrador mais claro para iniciante: faixa verde = alvo, ♭/♯ = lado, ponteiro apagado parado */
+.meter-zone{fill:none;stroke:#3F6B3A;stroke-width:10}
+.meter-zone.on{stroke:var(--ok)}
+.meter-lado{fill:var(--text-dim);font-size:22px;font-weight:700}
+.meter-lado.on{fill:var(--accent)}
+.meter-needle.idle{stroke:var(--border)}
+.note-name.idle{color:var(--text-dim);font-weight:400}
+.freq-readout.fora{color:var(--accent)}
+.freq-readout.in-tune{color:var(--ok);font-weight:700}
+/* 09/12: nota abaixo do pino do ponteiro (antes encostava nele) e um pouco menor */
+.note-readout{margin-top:4px}
+.note-name{font-size:2.6rem;line-height:1}
+@media (max-width:460px){.note-name{font-size:2.3rem}}
