@@ -12,7 +12,11 @@
   gtag('consent', 'default', { analytics_storage: escolha === 'sim' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   var instalado = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   gtag('js', new Date());
-  gtag('config', GA_ID, { app_modo: instalado ? 'instalado' : 'navegador' });
+  // 09/12: ?interno=1 marca este navegador como acesso do dono (filtro "Internal Traffic" no GA4); ?interno=0 desfaz
+  var interno = null;
+  try { var q = location.search; if (/[?&]interno=1/.test(q)) localStorage.setItem('pg-interno', '1'); if (/[?&]interno=0/.test(q)) localStorage.removeItem('pg-interno'); interno = localStorage.getItem('pg-interno'); } catch (e) {}
+  var cfg = { app_modo: instalado ? 'instalado' : 'navegador' }; if (interno) cfg.traffic_type = 'internal';
+  gtag('config', GA_ID, cfg);
   var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.appendChild(s);
 
