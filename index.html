@@ -23,13 +23,7 @@
     </div>
   </header>
 
-  <nav class="materiais" aria-label="Materiais para consultar e imprimir"><span class="mat-rot">Materiais</span><a href="escalas.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 10h18M3 14h18M3 18h18"/><circle cx="8" cy="10" r="1.6" fill="currentColor"/><circle cx="14" cy="14" r="1.6" fill="currentColor"/></svg><span>Escalas</span></a><a href="pentatonicas.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14M9 5v14M14 5v14M19 5v14"/><circle cx="9" cy="9" r="1.8" fill="currentColor"/><circle cx="14" cy="13" r="1.8" fill="currentColor"/><circle cx="4" cy="15" r="1.8" fill="currentColor"/></svg><span>Penta e blues</span></a><a href="modos-gregos.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18V9M10 18V9M14 18V9M18 18V9M3 9l9-5 9 5z"/></svg><span>Modos</span></a><a href="campo-harmonico.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M13 4v16M3 12h18"/></svg><span>Campo harmônico</span></a></nav>
 
-  <div class="install-banner" id="install-banner" hidden>
-    <span class="install-banner-txt">📲 <b>Instale o app</b>: ícone na tela e funciona sem internet.</span>
-    <button id="btn-banner-install" class="install-btn install-banner-btn">Instalar</button>
-    <button id="btn-banner-close" class="install-banner-close" aria-label="Fechar aviso de instalação" title="Fechar">×</button>
-  </div>
 
   <main class="main">
 
@@ -56,6 +50,13 @@
 
       <button id="btn-mic" class="primary-btn">🎤 Ativar microfone</button>
     </section>
+
+    <!-- 09/12: aviso de instalar depois do afinador (antes ficava no topo e empurrava o afinador) -->
+    <div class="install-banner" id="install-banner" hidden>
+      <span class="install-banner-txt">📲 <b>Instale o app</b>: ícone na tela e funciona sem internet.</span>
+      <button id="btn-banner-install" class="install-btn install-banner-btn">Instalar</button>
+      <button id="btn-banner-close" class="install-banner-close" aria-label="Fechar aviso de instalação" title="Fechar">×</button>
+    </div>
 
     <!-- RHYTHM / METRONOME CARD -->
     <section class="card rhythm-card">
@@ -89,10 +90,13 @@
       </div>
     </section>
 
+    <!-- 09/12: materiais depois do metrônomo (o afinador fica no topo) -->
+    <nav class="materiais" aria-label="Materiais para consultar e imprimir"><span class="mat-rot">Materiais</span><a href="escalas.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 10h18M3 14h18M3 18h18"/><circle cx="8" cy="10" r="1.6" fill="currentColor"/><circle cx="14" cy="14" r="1.6" fill="currentColor"/></svg><span>Escalas</span></a><a href="pentatonicas.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14M9 5v14M14 5v14M19 5v14"/><circle cx="9" cy="9" r="1.8" fill="currentColor"/><circle cx="14" cy="13" r="1.8" fill="currentColor"/><circle cx="4" cy="15" r="1.8" fill="currentColor"/></svg><span>Penta e blues</span></a><a href="modos-gregos.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18V9M10 18V9M14 18V9M18 18V9M3 9l9-5 9 5z"/></svg><span>Modos</span></a><a href="campo-harmonico.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M13 4v16M3 12h18"/></svg><span>Campo harmônico</span></a></nav>
+
     <!-- 04/12: ponte para as aulas grátis do site -->
     <a class="card livro-card aulas-card" href="https://pontograve.com.br/comece/?utm_source=app-afinador&utm_medium=app&utm_campaign=aulas" target="_blank" rel="noopener">
       <span class="livro-ico">🎸</span>
-      <span class="livro-txt"><b>Aprenda a tocar: 10 lições grátis</b><small>Do zero à primeira música · Ponto Grave</small></span>
+      <span class="livro-txt"><b>Aprenda a tocar: 13 lições grátis</b><small>Do zero à primeira música · Ponto Grave</small></span>
       <span class="livro-seta">→</span>
     </a>
     <!-- 23/11/2026: aviso discreto do livro (quem gosta do app chega ao livro) -->
