@@ -119,8 +119,9 @@
       await PitchDetector.start(ctx, (result) => {
         if (result) {
           UI.setTunerStatus("Escutando…");
-          UI.updateTuner(result);
           const c = Afinacoes.update(result);
+          // 10/12: com afinação alternativa (Drop D, meio tom abaixo), o ponteiro mede contra a corda escolhida, como o realce
+          UI.updateTuner(c ? Object.assign({}, result, { cents: c.cents }) : result);
           if (c) UI.setTunerStatus(Math.abs(c.cents) <= 5 ? `Corda ${c.corda}: afinada ✓` : `Corda ${c.corda}: ${c.cents < 0 ? "aperte (está baixa)" : "solte (está alta)"}`);
         } else {
           UI.setTunerStatus("Toque uma nota…");
