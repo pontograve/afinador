@@ -50,7 +50,7 @@ body {
 }
 
 .topbar h1 { margin: 0; line-height: 0; }
-.topbar .marca { height: 34px; width: auto; }
+.topbar .marca { height: 24px; width: auto; }
 .topbar .marca-claro { display: none; }
 :root[data-theme="light"] .topbar .marca-escuro { display: none; }
 :root[data-theme="light"] .topbar .marca-claro { display: inline; }
@@ -380,14 +380,14 @@ a.icon-btn {
 .topbar > div { display: flex; align-items: center; gap: 0; flex-wrap: nowrap; }
 .topbar .icon-btn { font-size: 1.1rem; padding: 6px 6px; }
 .topbar .install-btn { margin: 0 4px; padding: 6px 10px; font-size: 0.75rem; white-space: nowrap; }
-@media (max-width: 380px) { .topbar .marca { height: 28px; } .topbar .icon-btn { padding: 6px 4px; } }
+@media (max-width: 380px) { .topbar .marca { height: 20px; } .topbar .icon-btn { padding: 6px 4px; } }
 
 /* Celulares estreitos: topo sem transbordar */
 .topbar { gap: 8px; }
 .topbar h1 { flex-shrink: 0; }
 .topbar > div { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
 html, body { overflow-x: hidden; }
-@media (max-width: 440px) { .topbar .install-txt { display: none; } .topbar .install-btn { min-width: 40px; min-height: 40px; padding: 6px 10px; font-size: 1.1rem; } .topbar .icon-btn { font-size: 1.05rem; padding: 6px 4px; } .topbar .marca { height: 30px; } }
+@media (max-width: 440px) { .topbar .install-txt { display: none; } .topbar .install-btn { min-width: 40px; min-height: 40px; padding: 6px 10px; font-size: 1.1rem; } .topbar .icon-btn { font-size: 1.05rem; padding: 6px 4px; } .topbar .marca { height: 20px; } }
 
 /* Faixa de instalação (aparece para quem ainda não instalou; pode ser fechada) */
 .install-banner { display: flex; align-items: center; gap: 10px; margin: 8px 12px 0; padding: 10px 10px 10px 14px; border: 1px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
