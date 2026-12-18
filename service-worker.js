@@ -1,4 +1,4 @@
-const CACHE_NAME = "afinador-pontograve-v20";   // versão do app (Ajustes mostra "1.0"); lançamento oficial em 03/11/2026, suba 1 a cada atualização
+const CACHE_NAME = "afinador-pontograve-v21";   // versão do app (Ajustes mostra "1.0"); lançamento oficial em 03/11/2026, suba 1 a cada atualização
 const ASSETS = [
   "./",
   "./index.html",
@@ -29,8 +29,8 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/logo-fundo-escuro.svg?v=7",
-  "./icons/logo-fundo-claro.svg?v=7",
+  "./icons/logo-fundo-escuro.svg?v=8",
+  "./icons/logo-fundo-claro.svg?v=8",
 ];
 
 self.addEventListener("install", (event) => {
