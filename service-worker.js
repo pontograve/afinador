@@ -1,4 +1,4 @@
-const CACHE_NAME = "afinador-pontograve-v22";   // versão do app (Ajustes mostra "1.0"); lançamento oficial em 03/11/2026, suba 1 a cada atualização
+const CACHE_NAME = "afinador-pontograve-v23";   // versão do app (Ajustes mostra "1.0"); lançamento oficial em 03/11/2026, suba 1 a cada atualização
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,7 +25,9 @@ const ASSETS = [
   "./js/pentatonicas.js",
   "./js/campo-harmonico.js",
   "./icons/icon.svg",
+  "./icons/icon.svg?v=10",
   "./icons/icon-180.png",
+  "./icons/icon-180.png?v=10",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
