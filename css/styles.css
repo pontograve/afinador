@@ -399,6 +399,9 @@ html, body { overflow-x: hidden; }
 
 .rhythm-select { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rhythm-chip { overflow-wrap: normal; }
+/* 23/12: botão Tocar na linha do Metrônomo; o volume fica sozinho embaixo */
+.rhythm-select .play-btn { grid-column: span 2; margin-top: 0; padding: 10px 12px; border-radius: 12px; }
+.transport-row .volume-wrap { flex-direction: row; align-items: center; gap: 12px; }
 
 /* 23/11/2026: aviso do livro Cinco Notas no fim da tela */
 .livro-card { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); border: 1px solid var(--border); }

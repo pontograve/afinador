@@ -112,6 +112,9 @@ const UI = (() => {
       .map((r, i) => (r.group && r.group !== "Metrônomo" && r.group !== (list[i - 1] || {}).group ? `<div class="rhythm-group">${r.group}</div>` : "") +
         `<button class="rhythm-chip${r.id === activeId ? " active" : ""}" data-id="${r.id}">${r.name.replace("/", "/<wbr>")}</button>`)
       .join("");
+    // 23/12: Tocar fica na linha do Metrônomo, à vista sem rolar (o innerHTML acima o solta; aqui ele volta)
+    const primeiro = el.rhythmSelect.querySelector(".rhythm-chip");
+    if (primeiro) primeiro.after(el.btnPlay);
     el.rhythmSelect.querySelectorAll(".rhythm-chip").forEach((btn) => {
       btn.addEventListener("click", () => onSelect(btn.dataset.id));
     });
