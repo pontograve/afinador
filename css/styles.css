@@ -265,8 +265,12 @@ a.icon-btn {
   transition: background 0.05s, transform 0.05s;
 }
 .beat-dot.accent { width: 16px; height: 16px; }
-.beat-dot.lit { background: var(--accent); transform: scale(1.15); }
-.beat-dot.lit.accent { background: var(--accent-2); }
+.beat-dot.lit { background: var(--text-dim); transform: scale(1.15); }
+.beat-dot.lit.accent { background: var(--text); }
+/* 23/12: tempo 1 em destaque: maior e dourado (parado, só o contorno); os outros acendem em tom neutro */
+.beat-indicator { align-items: center; }
+.beat-dot:first-child { width: 20px; height: 20px; border: 2px solid var(--accent); }
+.beat-dot.lit:first-child { background: var(--accent); transform: scale(1.25); }
 
 .rhythm-select {
   display: grid;
