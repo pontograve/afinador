@@ -403,9 +403,11 @@ html, body { overflow-x: hidden; }
 
 .rhythm-select { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rhythm-chip { overflow-wrap: normal; }
-/* 23/12: botão Tocar na linha do Metrônomo; o volume fica sozinho embaixo */
+/* 23/12: botão Tocar na linha do Metrônomo; 29/12: o volume vem logo abaixo dele */
 .rhythm-select .play-btn { grid-column: span 2; margin-top: 0; padding: 10px 12px; border-radius: 12px; }
-.transport-row .volume-wrap { flex-direction: row; align-items: center; gap: 12px; }
+.rhythm-select .volume-wrap { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; margin: 4px 2px 0; }
+.rhythm-select .volume-wrap label { font-size: 0.78rem; font-weight: 600; }
+.rhythm-select .volume-wrap input { flex: 1; min-width: 0; height: 28px; margin: 0; }
 
 /* 23/11/2026: aviso do livro Cinco Notas no fim da tela */
 .livro-card { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); border: 1px solid var(--border); }

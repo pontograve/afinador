@@ -16,6 +16,7 @@ const UI = (() => {
     rhythmSelect: document.getElementById("rhythm-select"),
     btnPlay: document.getElementById("btn-play"),
     volumeSlider: document.getElementById("volume-slider"),
+    volumeWrap: document.querySelector(".volume-wrap"),
   };
 
   const CENTER = { x: 150, y: 150 };
@@ -114,7 +115,8 @@ const UI = (() => {
       .join("");
     // 23/12: Tocar fica na linha do Metrônomo, à vista sem rolar (o innerHTML acima o solta; aqui ele volta)
     const primeiro = el.rhythmSelect.querySelector(".rhythm-chip");
-    if (primeiro) primeiro.after(el.btnPlay);
+    // 29/12: o volume vem logo abaixo do Tocar (ficava perdido depois de todos os ritmos)
+    if (primeiro) primeiro.after(el.btnPlay, el.volumeWrap);
     el.rhythmSelect.querySelectorAll(".rhythm-chip").forEach((btn) => {
       btn.addEventListener("click", () => onSelect(btn.dataset.id));
     });
